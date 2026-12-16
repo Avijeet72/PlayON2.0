@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="PlayON is your personal web-based IPTV player for playlists, live channels and remote playback control.">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/playon-192.png">
+  <link rel="apple-touch-icon" href="icons/playon-192.png">
+  <title>PlayON 2.0</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="PlayON home">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span class="brand-name">PLAY<span>ON</span><small>ENTERTAINMENT</small></span>
+    </a>
+    <div class="nav-label">MENU</div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-page="Home"><span class="nav-icon">⌂</span><span>Home</span></button>
+      <button class="nav-item" data-page="Live TV"><span class="nav-icon">▣</span><span>Live TV</span></button>
+      <button class="nav-item" data-page="Movies"><span class="nav-icon">▰</span><span>Movies</span></button>
+      <button class="nav-item" data-page="Series"><span class="nav-icon">▤</span><span>Series</span></button>
+      <button class="nav-item" data-page="Favorites"><span class="nav-icon">♡</span><span>Favorites</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="nav-label">YOUR SPACE</div>
+      <button class="nav-item" data-page="Playlists"><span class="nav-icon">▧</span><span>My Playlists</span></button>
+      <button class="nav-item" data-page="Recently Watched"><span class="nav-icon">◷</span><span>Recently Watched</span></button>
+      <button class="nav-item" data-page="Settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+      <div class="profile-mini"><div class="avatar">P</div><div><strong>PlayON User</strong><small>Personal profile</small></div><span class="profile-dots">•••</span></div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      <div class="breadcrumb"><span>PLAYON</span><b>/</b><strong id="currentPage">HOME</strong></div>
+      <div class="top-actions"><button class="icon-button" id="searchButton" aria-label="Search">⌕</button><button class="icon-button" aria-label="Notifications">♧</button><div class="top-avatar">P</div></div>
+    </header>
+
+    <section class="welcome-row">
+      <div><p class="eyebrow">YOUR ENTERTAINMENT, YOUR WAY</p><h1>Welcome to <span>PlayON</span></h1><p class="welcome-copy">Everything you love to watch, all in one place.</p></div>
+      <div class="date-chip"><span class="live-dot"></span> YOUR PLAYON SPACE</div>
+    </section>
+
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <div class="hero-tag"><span class="live-dot"></span> THE NEW PLAYON EXPERIENCE</div>
+        <h2>Entertainment<br><em>without limits.</em></h2>
+        <p>Your channels, movies and shows.<br>A simpler way to enjoy what you love.</p>
+        <button class="primary-button" id="exploreButton">Manage Playlists <span>→</span></button>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="play-symbol">▶</div><div class="art-card art-card-one"><span>LIVE</span><b>TV</b></div><div class="art-card art-card-two"><span>YOUR</span><b>SHOWS</b></div><div class="art-card art-card-three"><span>ON</span><b>DEMAND</b></div></div>
+      <div class="hero-pagination"><i class="selected"></i><i></i><i></i></div>
+    </section>
+
+    <section class="quick-section">
+      <div class="section-heading"><div><p class="eyebrow">JUMP RIGHT IN</p><h3>Explore categories</h3></div><span class="section-note">Choose where to go</span></div>
+      <div class="category-grid">
+        <button class="category-card category-live" data-page="Live TV"><span class="category-icon">▣</span><span class="category-arrow">↗</span><strong>Live TV</strong><small>Watch live channels</small></button>
+        <button class="category-card category-movies" data-page="Movies"><span class="category-icon">▰</span><span class="category-arrow">↗</span><strong>Movies</strong><small>Discover movies</small></button>
+        <button class="category-card category-series" data-page="Series"><span class="category-icon">▤</span><span class="category-arrow">↗</span><strong>Series</strong><small>Shows and episodes</small></button>
+        <button class="category-card category-fav" data-page="Favorites"><span class="category-icon">♡</span><span class="category-arrow">↗</span><strong>Favorites</strong><small>Your saved content</small></button>
+      </div>
+    </section>
+
+    <section class="playlist-section" id="playlistSection">
+      <div class="section-heading"><div><p class="eyebrow">YOUR CONTENT SOURCES</p><h3>My Playlists</h3></div><button class="text-button" id="addPlaylistTop">+ Add playlist</button></div>
+      <div class="playlist-toolbar">
+        <div class="playlist-count"><span class="count-number" id="playlistCount">0</span><span>playlists saved on this device</span></div>
+        <button class="add-button" id="addPlaylistButton"><span>＋</span> Add Playlist</button>
+      </div>
+      <div class="playlist-list" id="playlistList">
+        <div class="empty-state playlist-empty"><div class="empty-icon">▧</div><div><strong>No playlists added yet</strong><p>Add an M3U URL or upload a playlist file to get started.</p></div></div>
+      </div>
+      <p class="storage-note"><span>ⓘ</span> Playlists are saved in this browser on this device. Clearing browser data may remove them.</p>
+    </section>
+
+
+
+    <section class="player-section" id="playerSection" aria-label="Video player">
+      <div class="section-heading">
+        <div><p class="eyebrow">PLAYON PLAYER</p><h3>Now Playing</h3></div>
+        <span class="player-connection" id="playerConnection" data-state="idle"><i></i><span id="connectionText">Not connected</span></span>
+      </div>
+      <div class="player-card">
+        <div class="player-screen" id="playerScreen">
+          <video id="playonVideo" playsinline webkit-playsinline preload="none"></video>
+          <div class="player-placeholder" id="playerPlaceholder">
+            <div class="placeholder-mark">▶</div><strong id="playerMessage">Choose a channel to start watching</strong>
+            <small>HLS / M3U8 and MP4 streams</small>
+          </div>
+          <div class="player-loading" id="playerLoading" hidden><span class="spinner"></span><span>Connecting to stream…</span></div>
+          <div class="player-error" id="playerError" hidden></div>
+          <div class="player-screen-top"><span id="playerChannelName">No channel selected</span><span class="on-air"><i></i> LIVE</span></div>
+        </div>
+        <div class="player-toolbar">
+          <div class="player-channel-meta"><img id="playerChannelLogo" alt="" hidden><div><strong id="playerMetaName">Select a channel</strong><small id="playerMetaGroup">Your channel will appear here</small></div></div>
+          <div class="player-actions">
+            <button type="button" id="playerPrevious" title="Previous channel">⏮</button>
+            <button type="button" id="playerPlayPause" title="Play or pause">▶</button>
+            <button type="button" id="playerNext" title="Next channel">⏭</button>
+            <button type="button" id="playerMute" title="Mute or unmute">🔊</button>
+            <input id="playerVolume" class="volume-slider" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+            <button type="button" id="playerFullscreen" title="Fullscreen">⛶</button>
+          </div>
+        </div>
+        <div class="player-foot"><span id="playerFormat">Waiting for a stream</span><span class="active-server" id="activeServerLabel">Server: —</span><button type="button" id="backToChannelList">Back to channel list ↓</button></div>
+        <div class="player-advanced-actions"><button type="button" class="secondary-button" id="manageCurrentServers" disabled>Manage channel servers</button><button type="button" class="secondary-button" id="createRemoteRoom">Create Remote Room</button><span id="remoteHostStatus" class="remote-inline-status">Remote: not connected</span></div>
+      </div>
+      <p class="player-disclaimer">Playback depends on stream availability, browser codecs, server CORS rules and any DRM protection. Some streams may not play in a browser.</p>
+    </section>
+
+    <section class="channels-section" id="channelsSection">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR CHANNEL LIBRARY</p><h3>Live TV Channels</h3></div>
+        <button class="text-button" id="backToPlaylists">← My Playlists</button>
+      </div>
+      <div class="channel-toolbar">
+        <div class="channel-source">
+          <label for="activePlaylistSelect">PLAYLIST SOURCE</label>
+          <select id="activePlaylistSelect"><option value="">Select a playlist</option></select>
+        </div>
+        <div class="channel-search-wrap"><span>⌕</span><input id="channelSearch" type="search" placeholder="Search channels..." autocomplete="off"></div>
+      </div>
+      <div class="channel-summary">
+        <div><strong id="visibleChannelCount">0</strong><span> channels</span></div>
+        <div class="channel-filter-row" id="channelFilters"><button class="filter-chip active" data-category="All">All</button></div>
+      </div>
+      <div class="channel-grid" id="channelGrid">
+        <div class="empty-state channel-empty"><div class="empty-icon">▣</div><div><strong>No channels to show</strong><p>Add a playlist and open it to browse channels.</p></div></div>
+      </div>
+      <p class="storage-note"><span>ⓘ</span> Select a channel to play it. Use the server button to manage its stream sources.</p>
+    </section>
+
+    <section class="continue-section">
+      <div class="section-heading"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h3>Continue watching</h3></div><button class="text-button" data-page="Recently Watched">View all <span>→</span></button></div>
+      <div class="empty-state"><div class="empty-icon">▷</div><div><strong>Your next watch starts here</strong><p>When you start watching something, it will appear in this section.</p></div><span class="empty-badge">COMING UP</span></div>
+    </section>
+
+    <section class="settings-section" id="settingsSection" aria-label="PlayON settings">
+      <div class="section-heading"><div><p class="eyebrow">MAKE PLAYON YOURS</p><h3>Settings</h3></div><span class="settings-version">PLAYON 2.0 · v2.0.6</span></div>
+      <div class="settings-layout">
+        <aside class="settings-nav" aria-label="Settings sections">
+          <button class="settings-tab active" data-settings-tab="general">General</button>
+          <button class="settings-tab" data-settings-tab="player">Player</button>
+          <button class="settings-tab" data-settings-tab="backup">Backup &amp; Restore</button>
+          <button class="settings-tab" data-settings-tab="storage">Storage</button>
+          <button class="settings-tab" data-settings-tab="appearance">Appearance</button>
+          <button class="settings-tab" data-settings-tab="about">About</button>
+        </aside>
+        <div class="settings-content">
+          <section class="settings-panel active" data-settings-panel="general">
+            <div class="settings-panel-head"><div><h4>General settings</h4><p>Control the overall app experience.</p></div></div>
+            <div class="setting-row"><div><strong>App theme</strong><small>Choose how PlayON looks.</small></div><select id="settingTheme"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System default</option></select></div>
+            <div class="setting-row"><div><strong>Language</strong><small>Language preference is saved; translated labels will be added with a language pack.</small></div><select id="settingLanguage"><option value="en">English</option><option value="bn">বাংলা (প্রস্তুতি)</option></select></div>
+            <div class="setting-row"><div><strong>App version</strong><small>Web edition build.</small></div><span class="setting-value">2.0 · Stage 6</span></div>
+            <div class="setting-row"><div><strong>Storage information</strong><small>View saved data and browser storage estimate.</small></div><button class="setting-button" id="generalStorageLink">View storage</button></div>
+            <div class="setting-row"><div><strong>Clear cache</strong><small>Clears PlayON-owned Cache Storage entries only. Playlists and favorites stay safe.</small></div><button class="setting-button" id="clearCacheButton">Clear cache</button></div>
+            <div class="setting-row"><div><strong>Reset app settings</strong><small>Restore preferences without deleting playlists, favorites, servers or Remote setup.</small></div><button class="setting-button" id="resetSettingsButton">Reset settings</button></div>
+          </section>
+          <section class="settings-panel" data-settings-panel="player">
+            <div class="settings-panel-head"><div><h4>Player settings</h4><p>Set playback behaviour and controls.</p></div></div>
+            <div class="setting-row"><div><strong>Default playback mode</strong><small>Auto selects native HLS when available, otherwise hls.js.</small></div><select id="settingPlaybackMode"><option value="auto">Auto (recommended)</option><option value="native">Native HLS preferred</option><option value="hlsjs">hls.js preferred</option></select></div>
+            <div class="setting-row"><div><strong>Default volume</strong><small>Applied when the player starts.</small></div><div class="setting-inline"><input id="settingDefaultVolume" type="range" min="0" max="100" step="5"><span id="defaultVolumeValue">100%</span></div></div>
+            <div class="setting-row"><div><strong>Remember last played channel</strong><small>Stores the last playlist and channel locally.</small></div><input class="setting-check" id="settingRememberChannel" type="checkbox"></div>
+            <div class="setting-row"><div><strong>Auto play on app launch</strong><small>Attempts to resume the last channel. Browser autoplay policy may require a tap.</small></div><input class="setting-check" id="settingAutoLaunch" type="checkbox"></div>
+            <div class="setting-row"><div><strong>Auto play next channel</strong><small>Moves to the next channel when the current media ends. Live streams normally do not end.</small></div><input class="setting-check" id="settingAutoNext" type="checkbox"></div>
+            <div class="setting-row"><div><strong>Show channel logo</strong><small>Show or hide the logo in the player toolbar.</small></div><input class="setting-check" id="settingShowLogo" type="checkbox"></div>
+            <div class="setting-row"><div><strong>Show player controls</strong><small>Hide or show the player toolbar.</small></div><input class="setting-check" id="settingShowControls" type="checkbox"></div>
+            <div class="setting-row"><div><strong>Fullscreen preference</strong><small>Fullscreen is requested only from a user action; browsers may deny it.</small></div><select id="settingFullscreen"><option value="off">Off</option><option value="manual-play">On when manually selecting a channel</option></select></div>
+            <div class="setting-row"><div><strong>Aspect ratio</strong><small>Original preserves source ratio; Fit and Fill change video fitting.</small></div><select id="settingAspect"><option value="original">Original</option><option value="fit">Fit</option><option value="fill">Fill</option></select></div>
+          </section>
+          <section class="settings-panel" data-settings-panel="backup">
+            <div class="settings-panel-head"><div><h4>Playlist backup &amp; restore</h4><p>Export a portable backup before moving devices or changing browsers.</p></div></div>
+            <div class="backup-callout"><strong>Full PlayON backup</strong><p>Includes playlists, playlist content and metadata, favorites, channel server configuration and PlayON settings.</p><button class="setting-primary" id="exportBackupButton">Download JSON backup</button></div>
+            <div class="setting-row"><div><strong>Restore from JSON</strong><small>Validates the backup before applying it. Existing playlists and favorites will be replaced after confirmation.</small></div><label class="setting-button file-button" for="backupFileInput">Choose backup<input id="backupFileInput" type="file" accept="application/json,.json" hidden></label></div>
+            <div class="backup-actions"><button class="setting-button" id="exportAllM3UButton">Export all playlists (M3U)</button><button class="setting-button" id="exportFavoritesButton">Export favorites (M3U)</button><button class="setting-button" id="exportPlaylistConfigButton">Export playlist configuration</button></div>
+            <div class="setting-row"><div><strong>Individual playlist export</strong><small>Choose one saved playlist and download its M3U file.</small></div><select id="individualPlaylistSelect"><option value="">Select playlist</option></select><button class="setting-button" id="exportIndividualM3UButton">Export</button></div>
+            <p class="settings-note" id="backupStatus" role="status"></p>
+          </section>
+          <section class="settings-panel" data-settings-panel="storage">
+            <div class="settings-panel-head"><div><h4>Storage management</h4><p>Local data saved by this PlayON installation.</p></div><button class="setting-button" id="refreshStorageButton">Refresh</button></div>
+            <div class="storage-stats"><div><span>Playlists</span><strong id="storagePlaylistCount">0</strong></div><div><span>Channels</span><strong id="storageChannelCount">0</strong></div><div><span>Favorites</span><strong id="storageFavoriteCount">0</strong></div><div><span>PlayON data size</span><strong id="storageDataSize">Calculating…</strong></div></div>
+            <div class="storage-meter"><div class="storage-meter-head"><strong>Browser storage estimate</strong><span id="storageQuotaText">Checking availability…</span></div><div class="storage-meter-track"><i id="storageQuotaBar"></i></div><small>Quota information is provided by the browser when supported. LocalStorage byte counts are approximate.</small></div>
+            <div class="setting-row"><div><strong>Clear cache</strong><small>Only removes Cache Storage entries whose names begin with “playon”.</small></div><button class="setting-button" id="clearCacheStorageButton">Clear cache</button></div>
+            <div class="danger-zone"><div><strong>Reset all PlayON data</strong><small>Deletes PlayON playlists, favorites, server settings, Remote configuration and preferences from this browser. This cannot be undone. Export a backup first.</small></div><button class="danger-button" id="resetAllDataButton">Reset all data</button></div>
+          </section>
+          <section class="settings-panel" data-settings-panel="appearance">
+            <div class="settings-panel-head"><div><h4>Appearance</h4><p>Personalize colors and channel cards.</p></div></div>
+            <div class="setting-row"><div><strong>Accent color</strong><small>Choose the highlight color used across PlayON.</small></div><div class="accent-options"><button data-accent="#ff5964" aria-label="Red" title="Red"></button><button data-accent="#ff8a93" aria-label="Rose" title="Rose"></button><button data-accent="#7c9cff" aria-label="Blue" title="Blue"></button><button data-accent="#bd8cff" aria-label="Violet" title="Violet"></button><button data-accent="#ffb86b" aria-label="Amber" title="Amber"></button></div></div>
+            <div class="setting-row"><div><strong>Channel list density</strong><small>Compact shows more channels on screen.</small></div><select id="settingDensity"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></div>
+            <div class="setting-row"><div><strong>Card corners</strong><small>Choose rounded or square cards.</small></div><select id="settingCardShape"><option value="rounded">Rounded</option><option value="square">Square</option></select></div>
+          </section>
+          <section class="settings-panel" data-settings-panel="about">
+            <div class="settings-panel-head"><div><h4>About PlayON</h4><p>Your personal web-based IPTV player.</p></div></div>
+            <div class="about-card"><div class="about-mark">P</div><div><strong>PlayON 2.0</strong><small>Web Edition · Stage 7 · Version 2.0.7</small><p>PlayON is a browser-based player. Playback depends on stream format, browser codec support, CORS policy and provider availability.</p></div></div>
+            <p class="settings-note">Language selection is prepared for future translation packs. This is the Web Edition. Android app packaging is intentionally postponed until web testing is complete.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer"><span>PLAYON 2.0</span><span>MADE FOR WHAT YOU LOVE.</span><span>WEB EDITION · STAGE 7</span></footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="playlistModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head"><div><p class="eyebrow">CONTENT SOURCE</p><h3 id="modalTitle">Add Playlist</h3></div><button class="close-button" id="closeModal" aria-label="Close">×</button></div>
+    <div class="tab-row"><button class="tab active" data-tab="url">Playlist URL</button><button class="tab" data-tab="file">Upload File</button></div>
+    <div class="tab-panel" id="urlPanel">
+      <label for="playlistName">Playlist name</label><input id="playlistName" type="text" placeholder="e.g. My Bangladesh TV">
+      <label for="playlistUrl">M3U / M3U8 URL</label><input id="playlistUrl" type="url" placeholder="https://example.com/playlist.m3u">
+      <p class="field-help">Use a direct playlist link ending in .m3u or .m3u8 where possible.</p>
+      <button class="primary-button full-button" id="saveUrlButton">Fetch &amp; Save Playlist <span>→</span></button>
+    </div>
+    <div class="tab-panel hidden" id="filePanel">
+      <label for="filePlaylistName">Playlist name</label><input id="filePlaylistName" type="text" placeholder="e.g. Local Playlist">
+      <label class="upload-zone" for="playlistFile"><span class="upload-icon">⇧</span><strong>Choose an M3U file</strong><small>.m3u and .m3u8 files supported</small><span class="selected-file" id="selectedFile">No file selected</span></label>
+      <input id="playlistFile" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl" hidden>
+      <button class="primary-button full-button" id="saveFileButton">Import Playlist <span>→</span></button>
+    </div>
+    <p class="modal-status" id="modalStatus" role="status"></p>
+  </div>
+</div>
+<div class="modal-backdrop" id="serverModal" aria-hidden="true">
+  <div class="modal server-modal" role="dialog" aria-modal="true" aria-labelledby="serverModalTitle">
+    <div class="modal-head"><div><p class="eyebrow">MULTI-SERVER</p><h3 id="serverModalTitle">Channel servers</h3></div><button class="close-button" id="closeServerModal" aria-label="Close">×</button></div>
+    <p class="field-help" id="serverChannelName"></p>
+    <div id="serverList" class="server-list"></div>
+    <div class="server-editor">
+      <h4 id="serverEditorTitle">Add server</h4>
+      <label for="serverName">Server name</label><input id="serverName" type="text" maxlength="48" placeholder="e.g. Main Server">
+      <label for="serverUrl">Stream URL</label><input id="serverUrl" type="url" placeholder="https://example.com/live.m3u8">
+      <div class="server-editor-actions"><button type="button" class="secondary-button" id="cancelServerEdit">Cancel</button><button type="button" class="primary-button" id="saveServer">Save server</button></div>
+      <p class="modal-status" id="serverModalStatus" role="status"></p>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop" id="remoteRoomModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="remoteRoomTitle">
+    <div class="modal-head"><div><p class="eyebrow">PLAYON REMOTE</p><h3 id="remoteRoomTitle">Pair another device</h3></div><button class="close-button" id="closeRemoteRoom" aria-label="Close">×</button></div>
+    <p class="field-help">Open remote.html on your phone and enter this room's pairing code. Keep this code private.</p>
+    <div class="pairing-code" id="pairingCode">••••••••</div>
+    <p class="field-help" id="roomIdText"></p>
+    <p class="modal-status" id="remoteRoomStatus" role="status"></p>
+    <button type="button" class="secondary-button full-button" id="closeRemoteSession">Disconnect remote room</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "PlayON 2.0",
+  "short_name": "PlayON",
+  "description": "PlayON web-based IPTV player",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
+  "categories": ["entertainment", "video"],
+  "icons": [
+    {"src": "icons/playon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/playon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
