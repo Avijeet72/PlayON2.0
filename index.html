@@ -43,6 +43,63 @@
       <div class="top-actions"><button class="icon-button" id="searchButton" aria-label="Search">⌕</button><button class="icon-button" aria-label="Notifications">♧</button><div class="top-avatar">P</div></div>
     </header>
 
+<section class="player-section" id="playerSection" aria-label="Video player">
+      <div class="section-heading">
+        <div><p class="eyebrow">PLAYON PLAYER</p><h3>Now Playing</h3></div>
+        <span class="player-connection" id="playerConnection" data-state="idle"><i></i><span id="connectionText">Not connected</span></span>
+      </div>
+      <div class="player-card">
+        <div class="player-screen" id="playerScreen">
+          <video id="playonVideo" playsinline webkit-playsinline preload="none"></video>
+          <div class="player-placeholder" id="playerPlaceholder">
+            <div class="placeholder-mark">▶</div><strong id="playerMessage">Choose a channel to start watching</strong>
+            <small>HLS / M3U8 and MP4 streams</small>
+          </div>
+          <div class="player-loading" id="playerLoading" hidden><span class="spinner"></span><span>Connecting to stream…</span></div>
+          <div class="player-error" id="playerError" hidden></div>
+          <div class="player-screen-top"><span id="playerChannelName">No channel selected</span><span class="on-air"><i></i> LIVE</span></div>
+        </div>
+        <div class="player-toolbar">
+          <div class="player-channel-meta"><img id="playerChannelLogo" alt="" hidden><div><strong id="playerMetaName">Select a channel</strong><small id="playerMetaGroup">Your channel will appear here</small></div></div>
+          <div class="player-actions">
+            <button type="button" id="playerPrevious" title="Previous channel">⏮</button>
+            <button type="button" id="playerPlayPause" title="Play or pause">▶</button>
+            <button type="button" id="playerNext" title="Next channel">⏭</button>
+            <button type="button" id="playerMute" title="Mute or unmute">🔊</button>
+            <input id="playerVolume" class="volume-slider" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+            <button type="button" id="playerFullscreen" title="Fullscreen">⛶</button>
+          </div>
+        </div>
+        <div class="player-foot"><span id="playerFormat">Waiting for a stream</span><span class="active-server" id="activeServerLabel">Server: —</span><button type="button" id="backToChannelList">Back to channel list ↓</button></div>
+        <div class="player-advanced-actions"><button type="button" class="secondary-button" id="manageCurrentServers" disabled>Manage channel servers</button><button type="button" class="secondary-button" id="createRemoteRoom">Create Remote Room</button><span id="remoteHostStatus" class="remote-inline-status">Remote: not connected</span></div>
+      </div>
+      <p class="player-disclaimer">Playback depends on stream availability, browser codecs, server CORS rules and any DRM protection. Some streams may not play in a browser.</p>
+    </section>
+
+<section class="channels-section" id="channelsSection">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR CHANNEL LIBRARY</p><h3>Live TV Channels</h3></div>
+        <button class="text-button" id="backToPlaylists">← My Playlists</button>
+      </div>
+      <div class="channel-toolbar">
+        <div class="channel-source">
+          <label for="activePlaylistSelect">PLAYLIST SOURCE</label>
+          <select id="activePlaylistSelect"><option value="">Select a playlist</option></select>
+        </div>
+        <div class="channel-search-wrap"><span>⌕</span><input id="channelSearch" type="search" placeholder="Search channels..." autocomplete="off"></div>
+      </div>
+      <div class="channel-summary">
+        <div><strong id="visibleChannelCount">0</strong><span> channels</span></div>
+        <div class="channel-filter-row" id="channelFilters"><button class="filter-chip active" data-category="All">All</button></div>
+      </div>
+      <div class="channel-grid" id="channelGrid">
+        <div class="empty-state channel-empty"><div class="empty-icon">▣</div><div><strong>No channels to show</strong><p>Add a playlist and open it to browse channels.</p></div></div>
+      </div>
+      <p class="storage-note"><span>ⓘ</span> Select a channel to play it. Use the server button to manage its stream sources.</p>
+    </section>
+
+
+
     <section class="welcome-row">
       <div><p class="eyebrow">YOUR ENTERTAINMENT, YOUR WAY</p><h1>Welcome to <span>PlayON</span></h1><p class="welcome-copy">Everything you love to watch, all in one place.</p></div>
       <div class="date-chip"><span class="live-dot"></span> YOUR PLAYON SPACE</div>
@@ -84,60 +141,9 @@
 
 
 
-    <section class="player-section" id="playerSection" aria-label="Video player">
-      <div class="section-heading">
-        <div><p class="eyebrow">PLAYON PLAYER</p><h3>Now Playing</h3></div>
-        <span class="player-connection" id="playerConnection" data-state="idle"><i></i><span id="connectionText">Not connected</span></span>
-      </div>
-      <div class="player-card">
-        <div class="player-screen" id="playerScreen">
-          <video id="playonVideo" playsinline webkit-playsinline preload="none"></video>
-          <div class="player-placeholder" id="playerPlaceholder">
-            <div class="placeholder-mark">▶</div><strong id="playerMessage">Choose a channel to start watching</strong>
-            <small>HLS / M3U8 and MP4 streams</small>
-          </div>
-          <div class="player-loading" id="playerLoading" hidden><span class="spinner"></span><span>Connecting to stream…</span></div>
-          <div class="player-error" id="playerError" hidden></div>
-          <div class="player-screen-top"><span id="playerChannelName">No channel selected</span><span class="on-air"><i></i> LIVE</span></div>
-        </div>
-        <div class="player-toolbar">
-          <div class="player-channel-meta"><img id="playerChannelLogo" alt="" hidden><div><strong id="playerMetaName">Select a channel</strong><small id="playerMetaGroup">Your channel will appear here</small></div></div>
-          <div class="player-actions">
-            <button type="button" id="playerPrevious" title="Previous channel">⏮</button>
-            <button type="button" id="playerPlayPause" title="Play or pause">▶</button>
-            <button type="button" id="playerNext" title="Next channel">⏭</button>
-            <button type="button" id="playerMute" title="Mute or unmute">🔊</button>
-            <input id="playerVolume" class="volume-slider" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
-            <button type="button" id="playerFullscreen" title="Fullscreen">⛶</button>
-          </div>
-        </div>
-        <div class="player-foot"><span id="playerFormat">Waiting for a stream</span><span class="active-server" id="activeServerLabel">Server: —</span><button type="button" id="backToChannelList">Back to channel list ↓</button></div>
-        <div class="player-advanced-actions"><button type="button" class="secondary-button" id="manageCurrentServers" disabled>Manage channel servers</button><button type="button" class="secondary-button" id="createRemoteRoom">Create Remote Room</button><span id="remoteHostStatus" class="remote-inline-status">Remote: not connected</span></div>
-      </div>
-      <p class="player-disclaimer">Playback depends on stream availability, browser codecs, server CORS rules and any DRM protection. Some streams may not play in a browser.</p>
-    </section>
+    
 
-    <section class="channels-section" id="channelsSection">
-      <div class="section-heading">
-        <div><p class="eyebrow">YOUR CHANNEL LIBRARY</p><h3>Live TV Channels</h3></div>
-        <button class="text-button" id="backToPlaylists">← My Playlists</button>
-      </div>
-      <div class="channel-toolbar">
-        <div class="channel-source">
-          <label for="activePlaylistSelect">PLAYLIST SOURCE</label>
-          <select id="activePlaylistSelect"><option value="">Select a playlist</option></select>
-        </div>
-        <div class="channel-search-wrap"><span>⌕</span><input id="channelSearch" type="search" placeholder="Search channels..." autocomplete="off"></div>
-      </div>
-      <div class="channel-summary">
-        <div><strong id="visibleChannelCount">0</strong><span> channels</span></div>
-        <div class="channel-filter-row" id="channelFilters"><button class="filter-chip active" data-category="All">All</button></div>
-      </div>
-      <div class="channel-grid" id="channelGrid">
-        <div class="empty-state channel-empty"><div class="empty-icon">▣</div><div><strong>No channels to show</strong><p>Add a playlist and open it to browse channels.</p></div></div>
-      </div>
-      <p class="storage-note"><span>ⓘ</span> Select a channel to play it. Use the server button to manage its stream sources.</p>
-    </section>
+    
 
     <section class="continue-section">
       <div class="section-heading"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h3>Continue watching</h3></div><button class="text-button" data-page="Recently Watched">View all <span>→</span></button></div>
