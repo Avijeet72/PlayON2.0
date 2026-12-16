@@ -14,7 +14,7 @@ let activeCategory = 'All';
 let channelRenderLimit = 240;
 
 /* ==========================================
-   STAGE 5 · PLAYBACK + MULTI-SERVER SYSTEM
+   STAGE 5 Â· PLAYBACK + MULTI-SERVER SYSTEM
    Existing playlist/favorites storage is untouched.
 ========================================== */
 const playerVideo = document.getElementById('playonVideo');
@@ -87,8 +87,8 @@ function updatePlayerChannel(channel,index) {
   playingChannelIndex=index;
 }
 function updateActiveServerLabel(server) {
-  document.getElementById('activeServerLabel').textContent = server ? `Server: ${server.name}` : 'Server: —';
-  document.getElementById('playerFormat').textContent = server ? `${isHlsUrl(server.url)?'HLS · M3U8':'Direct media'} · ${server.role==='main'?'Main':'Backup'}` : 'Waiting for a stream';
+  document.getElementById('activeServerLabel').textContent = server ? `Server: ${server.name}` : 'Server: â€”';
+  document.getElementById('playerFormat').textContent = server ? `${isHlsUrl(server.url)?'HLS Â· M3U8':'Direct media'} Â· ${server.role==='main'?'Main':'Backup'}` : 'Waiting for a stream';
 }
 function scheduleFallback(session, reason) {
   if (session !== playerSession || fallbackTimer) return;
@@ -115,16 +115,16 @@ function tryServer(serverIndex,session,priorReason='') {
   if(!server || triedServers.has(server.id)){scheduleFallback(session,priorReason);return;}
   currentServerIndex=serverIndex; triedServers.add(server.id);
   destroyCurrentStream(); clearPlayerError(); setPlayerLoading(true);
-  setPlayerState('connecting',`Connecting · ${server.name}`); updateActiveServerLabel(server);
+  setPlayerState('connecting',`Connecting Â· ${server.name}`); updateActiveServerLabel(server);
   if(isBrowserUnsupportedProtocol(server.url)){serverFailed(session,'This browser cannot play RTMP/RTSP directly.');return;}
   const startPlayback=()=>{
     if(session!==playerSession)return;
-    playerVideo.play().then(()=>{if(session===playerSession){setPlayerLoading(false);setPlayerState('playing',`Playing · ${server.name}`);}}).catch(err=>{
+    playerVideo.play().then(()=>{if(session===playerSession){setPlayerLoading(false);setPlayerState('playing',`Playing Â· ${server.name}`);}}).catch(err=>{
       if(session!==playerSession)return;
       if(err && err.name==='NotAllowedError'){
         setPlayerLoading(false); document.getElementById('playerPlaceholder').hidden=false;
         document.getElementById('playerMessage').textContent='Tap Play to start (browser autoplay policy).';
-        setPlayerState('ready',`Tap to play · ${server.name}`);
+        setPlayerState('ready',`Tap to play Â· ${server.name}`);
       } else serverFailed(session,'The browser could not start playback.');
     });
   };
@@ -154,6 +154,7 @@ function playSelectedChannel(index) {
   playerSession++; const session=playerSession;
   destroyCurrentStream(); clearPlayerError(); triedServers=new Set(); currentServerIndex=0;
   currentChannelKey=channelStorageKey(channel); updatePlayerChannel(channel,index);
+  renderChannels();
   document.getElementById('playerSection').scrollIntoView({behavior:'smooth',block:'start'});
   const servers=getServers(channel);
   // The Main Server is always attempted first; then backups in saved order.
@@ -167,10 +168,10 @@ playerVideo.addEventListener('loadedmetadata',()=>{
 });
 playerVideo.addEventListener('loadstart',()=>{if(playingChannelIndex>=0){setPlayerLoading(true);setPlayerState('connecting','Connecting');}});
 playerVideo.addEventListener('waiting',()=>{if(playingChannelIndex>=0)setPlayerState('buffering','Buffering');});
-playerVideo.addEventListener('playing',()=>{clearTimeout(fallbackTimer);fallbackTimer=0;setPlayerLoading(false);clearPlayerError();setPlayerState('playing',`Playing · ${getServers(loadedChannels[playingChannelIndex])[currentServerIndex]?.name || 'Server'}`);document.getElementById('playerPlaceholder').hidden=true;});
+playerVideo.addEventListener('playing',()=>{clearTimeout(fallbackTimer);fallbackTimer=0;setPlayerLoading(false);clearPlayerError();setPlayerState('playing',`Playing Â· ${getServers(loadedChannels[playingChannelIndex])[currentServerIndex]?.name || 'Server'}`);document.getElementById('playerPlaceholder').hidden=true;});
 playerVideo.addEventListener('canplay',()=>{setPlayerLoading(false);});
-playerVideo.addEventListener('pause',()=>{document.getElementById('playerPlayPause').textContent='▶';});
-playerVideo.addEventListener('play',()=>{document.getElementById('playerPlayPause').textContent='Ⅱ';});
+playerVideo.addEventListener('pause',()=>{document.getElementById('playerPlayPause').textContent='â–¶';});
+playerVideo.addEventListener('play',()=>{document.getElementById('playerPlayPause').textContent='â…¡';});
 playerVideo.addEventListener('error',()=>{
   if(playingChannelIndex<0)return;
   const code=playerVideo.error && playerVideo.error.code;
@@ -184,8 +185,8 @@ document.getElementById('playerPlayPause').addEventListener('click',()=>{
 });
 document.getElementById('playerPrevious').addEventListener('click',()=>stepChannel(-1));
 document.getElementById('playerNext').addEventListener('click',()=>stepChannel(1));
-document.getElementById('playerMute').addEventListener('click',()=>{playerVideo.muted=!playerVideo.muted;document.getElementById('playerMute').textContent=playerVideo.muted?'🔇':'🔊';});
-document.getElementById('playerVolume').addEventListener('input',e=>{playerVideo.volume=Number(e.target.value);playerVideo.muted=playerVideo.volume===0;document.getElementById('playerMute').textContent=playerVideo.muted?'🔇':'🔊';});
+document.getElementById('playerMute').addEventListener('click',()=>{playerVideo.muted=!playerVideo.muted;document.getElementById('playerMute').textContent=playerVideo.muted?'ðŸ”‡':'ðŸ”Š';});
+document.getElementById('playerVolume').addEventListener('input',e=>{playerVideo.volume=Number(e.target.value);playerVideo.muted=playerVideo.volume===0;document.getElementById('playerMute').textContent=playerVideo.muted?'ðŸ”‡':'ðŸ”Š';});
 document.getElementById('playerFullscreen').addEventListener('click',async()=>{const screen=document.getElementById('playerScreen');try{if(document.fullscreenElement)await document.exitFullscreen();else if(screen.requestFullscreen)await screen.requestFullscreen();else if(playerVideo.webkitEnterFullscreen)playerVideo.webkitEnterFullscreen();else showToast('Fullscreen is not supported by this browser.');}catch{showToast('Could not enter fullscreen. Tap the fullscreen button directly on the TV/PC first if required.');}});
 document.getElementById('backToChannelList').addEventListener('click',()=>document.getElementById('channelsSection').scrollIntoView({behavior:'smooth',block:'start'}));
 
@@ -205,7 +206,7 @@ function renderServerList(){
     info.append(title,url,role);
     const actions=document.createElement('div');actions.className='server-row-actions';
     const edit=document.createElement('button');edit.type='button';edit.textContent='Edit';edit.addEventListener('click',()=>{editingServerId=server.id;document.getElementById('serverEditorTitle').textContent='Edit server';document.getElementById('serverName').value=server.name;document.getElementById('serverUrl').value=server.url;document.getElementById('saveServer').textContent='Update server';});
-    const main=document.createElement('button');main.type='button';main.textContent=server.role==='main'?'Main ✓':'Set Main';main.disabled=server.role==='main';main.addEventListener('click',()=>{const list=getServers(serverModalChannel).map(s=>({...s,role:s.id===server.id?'main':'backup'}));if(saveServers(serverModalChannel,list))renderServerList();});
+    const main=document.createElement('button');main.type='button';main.textContent=server.role==='main'?'Main âœ“':'Set Main';main.disabled=server.role==='main';main.addEventListener('click',()=>{const list=getServers(serverModalChannel).map(s=>({...s,role:s.id===server.id?'main':'backup'}));if(saveServers(serverModalChannel,list))renderServerList();});
     const del=document.createElement('button');del.type='button';del.textContent='Delete';del.disabled=servers.length<=1;del.addEventListener('click',()=>{if(!confirm(`Delete ${server.name}?`))return;let list=getServers(serverModalChannel).filter(s=>s.id!==server.id);if(!list.some(s=>s.role==='main'))list[0].role='main';saveServers(serverModalChannel,list);renderServerList();resetServerEditor();});
     actions.append(edit,main,del);row.append(info,actions);wrap.append(row);
   });
@@ -260,12 +261,12 @@ function renderPlaylists() {
   list.replaceChildren();
   if (!items.length) {
     const empty = document.createElement('div'); empty.className = 'empty-state playlist-empty';
-    empty.innerHTML = '<div class="empty-icon">▧</div><div><strong>No playlists added yet</strong><p>Add an M3U URL or upload a playlist file to get started.</p></div>';
+    empty.innerHTML = '<div class="empty-icon">â–§</div><div><strong>No playlists added yet</strong><p>Add an M3U URL or upload a playlist file to get started.</p></div>';
     list.append(empty); updatePlaylistSelect(); return;
   }
   items.forEach(item => {
     const card = document.createElement('div'); card.className = 'playlist-card';
-    const symbol = document.createElement('div'); symbol.className = 'playlist-symbol'; symbol.textContent = '▧';
+    const symbol = document.createElement('div'); symbol.className = 'playlist-symbol'; symbol.textContent = 'â–§';
     const info = document.createElement('div'); info.className = 'playlist-info';
     const name = document.createElement('strong'); name.textContent = item.name;
     const detail = document.createElement('small'); detail.textContent = item.sourceLabel;
@@ -276,7 +277,7 @@ function renderPlaylists() {
     meta.append(total, kind);
     const open = document.createElement('button'); open.className = 'open-playlist-button'; open.type = 'button'; open.textContent = 'Open';
     open.addEventListener('click', () => openPlaylist(item.id));
-    const del = document.createElement('button'); del.className = 'delete-button'; del.type = 'button'; del.textContent = '×'; del.setAttribute('aria-label', `Delete ${item.name}`);
+    const del = document.createElement('button'); del.className = 'delete-button'; del.type = 'button'; del.textContent = 'Ã—'; del.setAttribute('aria-label', `Delete ${item.name}`);
     del.addEventListener('click', () => {
       if (!confirm(`Delete playlist "${item.name}"?`)) return;
       writePlaylists(readPlaylists().filter(p => p.id !== item.id));
@@ -384,7 +385,7 @@ function renderChannels() {
   grid.replaceChildren();
   if (!filtered.length) {
     const empty = document.createElement('div'); empty.className = 'empty-state channel-empty';
-    const icon = document.createElement('div'); icon.className = 'empty-icon'; icon.textContent = '▣';
+    const icon = document.createElement('div'); icon.className = 'empty-icon'; icon.textContent = 'â–£';
     const copy = document.createElement('div');
     const strong = document.createElement('strong'); strong.textContent = loadedChannels.length ? 'No matching channels' : 'No channels to show';
     const p = document.createElement('p'); p.textContent = loadedChannels.length ? 'Try another category or search term.' : 'Add a playlist and open it to browse channels.';
@@ -392,7 +393,7 @@ function renderChannels() {
   }
   filtered.slice(0, channelRenderLimit).forEach(ch => {
     const key = `${ch.playlistId}::${ch.name}::${ch.url}`;
-    const card = document.createElement('article'); card.className = 'channel-card'; card.tabIndex = 0; card.setAttribute('role', 'group'); card.setAttribute('aria-label', `Channel ${ch.name}`);
+    const card = document.createElement('article'); card.className = `channel-card${loadedChannels.indexOf(ch) === playingChannelIndex ? ' is-active' : ''}`; card.tabIndex = 0; card.setAttribute('role', 'group'); card.setAttribute('aria-label', `Channel ${ch.name}`);
     const logo = document.createElement('div'); logo.className = 'channel-logo';
     if (ch.logo) {
       const img = document.createElement('img'); img.src = ch.logo; img.alt = ''; img.loading = 'lazy';
@@ -404,17 +405,17 @@ function renderChannels() {
     const group = document.createElement('small'); group.textContent = ch.group;
     info.append(name, group);
     const fav = document.createElement('button'); fav.type = 'button'; fav.className = `channel-fav${favorites.includes(key) ? ' is-fav' : ''}`;
-    fav.textContent = favorites.includes(key) ? '♥' : '♡'; fav.setAttribute('aria-label', 'Toggle favorite');
+    fav.textContent = favorites.includes(key) ? 'â™¥' : 'â™¡'; fav.setAttribute('aria-label', 'Toggle favorite');
     fav.addEventListener('click', () => {
       const current = readFavorites(); const index = current.indexOf(key);
       if (index >= 0) current.splice(index,1); else current.push(key);
       writeFavorites(current); renderChannelFilters(); renderChannels();
     });
-    const play = document.createElement('button'); play.type = 'button'; play.className = 'channel-play'; play.textContent = '▶'; play.setAttribute('aria-label', `Play ${ch.name}`);
-    play.addEventListener('click', () => playSelectedChannel(loadedChannels.findIndex(item => item.id === ch.id)));
-    const serversButton = document.createElement('button'); serversButton.type='button'; serversButton.className='channel-servers'; serversButton.textContent='⋯'; serversButton.title='Manage servers'; serversButton.setAttribute('aria-label', `Manage servers for ${ch.name}`); serversButton.addEventListener('click',()=>openServerModal(ch));
-    card.addEventListener('click', event => { if (!event.target.closest('button')) playSelectedChannel(loadedChannels.findIndex(item => item.id === ch.id)); });
-    card.addEventListener('keydown', event => { if ((event.key === 'Enter' || event.key === ' ') && event.target === card) { event.preventDefault(); playSelectedChannel(loadedChannels.findIndex(item => item.id === ch.id)); } });
+    const play = document.createElement('button'); play.type = 'button'; play.className = 'channel-play'; play.textContent = 'â–¶'; play.setAttribute('aria-label', `Play ${ch.name}`);
+    play.addEventListener('click', () => playSelectedChannel(loadedChannels.indexOf(ch)));
+    const serversButton = document.createElement('button'); serversButton.type='button'; serversButton.className='channel-servers'; serversButton.textContent='â‹¯'; serversButton.title='Manage servers'; serversButton.setAttribute('aria-label', `Manage servers for ${ch.name}`); serversButton.addEventListener('click',()=>openServerModal(ch));
+    card.addEventListener('click', event => { if (!event.target.closest('button')) playSelectedChannel(loadedChannels.indexOf(ch)); });
+    card.addEventListener('keydown', event => { if ((event.key === 'Enter' || event.key === ' ') && event.target === card) { event.preventDefault(); playSelectedChannel(loadedChannels.indexOf(ch)); } });
     card.append(logo,info,play,serversButton,fav); grid.append(card);
   });
   if (filtered.length > channelRenderLimit) {
@@ -483,7 +484,7 @@ document.getElementById('saveFileButton').addEventListener('click', async () => 
     const text = await file.text();
     if (!text.trimStart().startsWith('#EXTM3U')) return setStatus('This does not look like a valid M3U playlist (#EXTM3U missing).', 'error');
     const name = document.getElementById('filePlaylistName').value.trim() || playlistNameFromText(text, file.name.replace(/\.m3u8?$/i, ''));
-    savePlaylist({id:makeId(),name,source:file.name,sourceLabel:`Local file · ${file.name}`,type:'file',channelCount:countChannels(text),content:text,createdAt:Date.now()});
+    savePlaylist({id:makeId(),name,source:file.name,sourceLabel:`Local file Â· ${file.name}`,type:'file',channelCount:countChannels(text),content:text,createdAt:Date.now()});
   } catch { setStatus('Could not read this file. Please try again.', 'error'); }
 });
 document.getElementById('saveUrlButton').addEventListener('click', async () => {
@@ -492,8 +493,8 @@ document.getElementById('saveUrlButton').addEventListener('click', async () => {
   if (!url) return setStatus('Please enter a playlist URL.', 'error');
   try { new URL(url); } catch { return setStatus('Please enter a valid URL, including https://', 'error'); }
   if (!/^https?:$/.test(new URL(url).protocol)) return setStatus('Only HTTP or HTTPS playlist URLs are supported.', 'error');
-  setStatus('Connecting to playlist source…');
-  const button = document.getElementById('saveUrlButton'); button.disabled = true; button.textContent = 'Connecting…';
+  setStatus('Connecting to playlist sourceâ€¦');
+  const button = document.getElementById('saveUrlButton'); button.disabled = true; button.textContent = 'Connectingâ€¦';
   try {
     const response = await fetch(url, {method:'GET'});
     if (!response.ok) throw new Error(`Server returned HTTP ${response.status}`);
@@ -504,7 +505,7 @@ document.getElementById('saveUrlButton').addEventListener('click', async () => {
   } catch (err) {
     const reason = err && err.message ? err.message : 'Unknown network error';
     setStatus(`Could not fetch this URL. It may block browser access (CORS), require login, or be unreachable. Details: ${reason}`, 'error');
-  } finally { button.disabled = false; button.innerHTML = 'Fetch &amp; Save Playlist <span>→</span>'; }
+  } finally { button.disabled = false; button.innerHTML = 'Fetch &amp; Save Playlist <span>â†’</span>'; }
 });
 document.getElementById('searchButton').addEventListener('click', () => {
   document.getElementById('channelSearch').focus();
@@ -514,7 +515,7 @@ document.addEventListener('click', e => {
   if (window.innerWidth <= 720 && sidebar.classList.contains('open') && !sidebar.contains(e.target) && !menuToggle.contains(e.target)) sidebar.classList.remove('open');
 });
 /* ==========================================
-   STAGE 5 · REMOTE HOST BRIDGE
+   STAGE 5 Â· REMOTE HOST BRIDGE
 ========================================== */
 const WORKER_URL_KEY='playon2_remote_worker_url_v1';
 let remoteSocket=null,remoteRoom=null,remoteHostToken=null;
@@ -537,7 +538,7 @@ function startRemoteHostSocket(roomId,token){
       else if(c.action==='next')stepChannel(1);
       else if(c.action==='previous')stepChannel(-1);
       else if(c.action==='volume'){playerVideo.volume=Math.max(0,Math.min(1,Number(c.value)||0));document.getElementById('playerVolume').value=playerVideo.volume;}
-      else if(c.action==='mute'){playerVideo.muted=!!c.value;document.getElementById('playerMute').textContent=playerVideo.muted?'🔇':'🔊';}
+      else if(c.action==='mute'){playerVideo.muted=!!c.value;document.getElementById('playerMute').textContent=playerVideo.muted?'ðŸ”‡':'ðŸ”Š';}
       else if(c.action==='select' && Number.isInteger(c.index) && loadedChannels[c.index])playSelectedChannel(c.index);
       else if(c.action==='search'){
         document.getElementById('channelSearch').value=String(c.query||'').slice(0,100);renderChannels();
@@ -557,8 +558,8 @@ async function createRemoteRoom(){
     if(!response.ok)throw new Error(`Worker returned ${response.status}`);
     const data=await response.json();remoteRoom=data.roomId;remoteHostToken=data.hostToken;
     document.getElementById('pairingCode').textContent=data.pairingCode;
-    document.getElementById('roomIdText').textContent=`Room ID: ${data.roomId} · Expires in 10 minutes`;
-    document.getElementById('remoteRoomStatus').textContent='Waiting for phone pairing…';
+    document.getElementById('roomIdText').textContent=`Room ID: ${data.roomId} Â· Expires in 10 minutes`;
+    document.getElementById('remoteRoomStatus').textContent='Waiting for phone pairingâ€¦';
     document.getElementById('remoteRoomModal').classList.add('open');document.getElementById('remoteRoomModal').setAttribute('aria-hidden','false');
     startRemoteHostSocket(remoteRoom,remoteHostToken);
   }catch(err){showToast(`Could not create remote room: ${err.message}. Deploy the Worker and set its URL.`);}
@@ -575,7 +576,7 @@ renderChannels();
 
 
 /* ==========================================
-   STAGE 6 · SETTINGS, BACKUP & PERFORMANCE
+   STAGE 6 Â· SETTINGS, BACKUP & PERFORMANCE
    New keys are namespaced; Stage 5 keys remain unchanged.
 ========================================== */
 const SETTINGS_KEY = 'playon2_settings_v1';
