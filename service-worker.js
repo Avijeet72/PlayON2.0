@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'playon-web-stage7-v1';
+const CACHE_NAME = 'playon-web-stage7-v2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -8,7 +8,8 @@ const APP_SHELL = [
   './remote.html',
   './manifest.webmanifest',
   './icons/playon-192.png',
-  './icons/playon-512.png'
+  './icons/playon-512.png',
+  './icons/playon-channel-logo.jpg'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
