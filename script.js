@@ -321,7 +321,7 @@ function parseM3U(text) {
       current = {
         id: makeId(),
         name: displayName || attrs['tvg-name'] || 'Unknown Channel',
-        logo: attrs['tvg-logo'] || '',
+        logo: './icons/playon-channel-logo.jpg',
         group: attrs['group-title'] || 'Uncategorized',
         tvgId: attrs['tvg-id'] || '',
         url: ''
@@ -618,7 +618,7 @@ function downloadBlob(filename,content,type='application/octet-stream'){
 function safeFilename(value){return String(value||'playon').replace(/[^a-z0-9-_]+/gi,'_').replace(/^_+|_+$/g,'').slice(0,64)||'playon';}
 function channelMetadataForPlaylist(playlist){
   const lines=String(playlist.content||'').replace(/^\uFEFF/,'').split(/\r?\n/);const result=[];let pending=null;
-  for(const raw of lines){const line=raw.trim();if(!line)continue;if(line.startsWith('#EXTINF:')){const comma=line.indexOf(',');const meta=comma>=0?line.slice(0,comma):line;const attrs={};let m;const rx=/([\w-]+)="([^"]*)"/g;while((m=rx.exec(meta)))attrs[m[1].toLowerCase()]=m[2];pending={name:(comma>=0?line.slice(comma+1).trim():'')||attrs['tvg-name']||'Unknown Channel',logo:attrs['tvg-logo']||'',group:attrs['group-title']||'Uncategorized',tvgId:attrs['tvg-id']||''};}else if(pending&&!line.startsWith('#')&&/^(https?:|rtmp:|rtsp:)/i.test(line)){result.push({...pending,url:line,index:result.length});pending=null;}}
+  for(const raw of lines){const line=raw.trim();if(!line)continue;if(line.startsWith('#EXTINF:')){const comma=line.indexOf(',');const meta=comma>=0?line.slice(0,comma):line;const attrs={};let m;const rx=/([\w-]+)="([^"]*)"/g;while((m=rx.exec(meta)))attrs[m[1].toLowerCase()]=m[2];pending={name:(comma>=0?line.slice(comma+1).trim():'')||attrs['tvg-name']||'Unknown Channel',logo:'./icons/playon-channel-logo.jpg',group:attrs['group-title']||'Uncategorized',tvgId:attrs['tvg-id']||''};}else if(pending&&!line.startsWith('#')&&/^(https?:|rtmp:|rtsp:)/i.test(line)){result.push({...pending,url:line,index:result.length});pending=null;}}
   return result;
 }
 function countDuplicateChannels(playlist){const seen=new Set();let duplicates=0;for(const ch of channelMetadataForPlaylist(playlist)){const key=`${ch.name.toLowerCase()}::${ch.url}`;if(seen.has(key))duplicates++;else seen.add(key);}return duplicates;}
